@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Urban Water-Energy Crisis: Smart Solutions</title>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/3.9.1/chart.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            overflow-x: hidden;
+        }
+        
+        .hero {
+            height: 100vh;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 1000"><defs><pattern id="water" x="0" y="0" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M20,50 Q40,30 60,50 T100,50" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="2"/></pattern></defs><rect width="100%" height="100%" fill="url(%23water)"/></svg>') repeat;
+            animation: flow 20s linear infinite;
+        }
+        
+        @keyframes flow {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-100px); }
+        }
+        
+        .hero-content {
+            z-index: 2;
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            opacity: 0.9;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            padding: 15px 30px;
+            background: #ff6b6b;
+            color: white;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 107, 0.3);
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(255, 107, 107, 0.4);
+        }
+        
+        .section {
+            padding: 80px 0;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            margin-bottom: 3rem;
+            color: #2c3e50;
+        }
+        
+        .problem-overview {
+            background: #f8f9fa;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+        
+        .stat-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s ease;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #667eea;
+            margin-bottom: 0.5rem;
+        }
+        
+        .solutions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .solution-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .solution-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+        }
+        
+        .solution-header {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        
+        .solution-icon {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .solution-content {
+            padding: 1.5rem;
+        }
+        
+        .solution-details {
+            display: none;
+            margin-top: 1rem;
+            padding-top: 1rem;
+            border-top: 1px solid #eee;
+        }
+        
+        .solution-details.active {
+            display: block;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .case-studies {
+            background: #2c3e50;
+            color: white;
+        }
+        
+        .case-study-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .case-study-card {
+            background: rgba(255,255,255,0.1);
+            border-radius: 15px;
+            padding: 2rem;
+            backdrop-filter: blur(10px);
+            transition: transform 0.3s ease;
+        }
+        
+        .case-study-card:hover {
+            transform: scale(1.05);
+        }
+        
+        .country-flag {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        
+        .outcomes {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            color: white;
+        }
+        
+        .roadmap {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .roadmap-step {
+            background: rgba(255,255,255,0.2);
+            padding: 1.5rem;
+            border-radius: 15px;
+            text-align: center;
+            margin: 1rem;
+            flex: 1;
+            min-width: 200px;
+            position: relative;
+        }
+        
+        .roadmap-step::after {
+            content: '→';
+            position: absolute;
+            right: -20px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 1.5rem;
+            color: white;
+        }
+        
+        .roadmap-step:last-child::after {
+            display: none;
+        }
+        
+        .cta-section {
+            background: #34495e;
+            color: white;
+            text-align: center;
+        }
+        
+        .cta-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin-top: 2rem;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+        
+        .btn-primary {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #2ecc71;
+            color: white;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+        
+        .chart-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .roadmap {
+                flex-direction: column;
+            }
+            
+            .roadmap-step::after {
+                content: '↓';
+                right: 50%;
+                bottom: -20px;
+                top: auto;
+                transform: translateX(50%);
+            }
+            
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+        }
+        
+        .nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255,255,255,0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            transform: translateY(-100%);
+            transition: transform 0.3s ease;
+        }
+        
+        .nav.visible {
+            transform: translateY(0);
+        }
+        
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+        }
+        
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .nav-link:hover {
+            color: #667eea;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="nav" id="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">💧 WaterTech</div>
+            <div class="nav-links">
+                <a href="#problem" class="nav-link">Problem</a>
+                <a href="#solutions" class="nav-link">Solutions</a>
+                <a href="#cases" class="nav-link">Case Studies</a>
+                <a href="#outcomes" class="nav-link">Outcomes</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Urban Water–Energy Crisis</h1>
+            <p>Smarter Solutions for Sustainable Cities of the Future</p>
+            <a href="#solutions" class="cta-button">Explore Solutions</a>
+        </div>
+    </section>
+
+    <!-- Problem Overview -->
+    <section class="section problem-overview" id="problem">
+        <div class="container">
+            <h2 class="section-title">The Challenge We Face</h2>
+            <p style="text-align: center; font-size: 1.2rem; margin-bottom: 3rem; max-width: 800px; margin-left: auto; margin-right: auto;">
+                Cities consume 30-40% of their energy for water systems while facing growing scarcity. 
+                Rising populations and climate pressures demand innovative solutions.
+            </p>
+            
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">30-40%</div>
+                    <div>City energy used for water systems</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">2.2B</div>
+                    <div>People lack safe water access</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">25%</div>
+                    <div>Water lost through leaks</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">70%</div>
+                    <div>Energy reduction potential</div>
+                </div>
+            </div>
+
+            <div class="chart-container">
+                <canvas id="energyChart"></canvas>
+            </div>
+        </div>
+    </section>
+
+    <!-- Smart Solutions -->
+    <section class="section" id="solutions">
+        <div class="container">
+            <h2 class="section-title">Smart Solutions</h2>
+            
+            <div class="solutions-grid">
+                <div class="solution-card" onclick="toggleDetails('iot')">
+                    <div class="solution-header">
+                        <div class="solution-icon">🌐</div>
+                        <h3>IoT & Smart Sensors</h3>
+                    </div>
+                    <div class="solution-content">
+                        <p>Real-time monitoring and predictive maintenance systems</p>
+                        <div class="solution-details" id="iot">
+                            <ul>
+                                <li>Real-time leak detection</li>
+                                <li>Water quality monitoring</li>
+                                <li>Predictive maintenance of pumps</li>
+                                <li>Smart flow optimization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solution-card" onclick="toggleDetails('renewable')">
+                    <div class="solution-header">
+                        <div class="solution-icon">🔋</div>
+                        <h3>Renewable Energy</h3>
+                    </div>
+                    <div class="solution-content">
+                        <p>Clean energy integration for water systems</p>
+                        <div class="solution-details" id="renewable">
+                            <ul>
+                                <li>Solar-powered pumping stations</li>
+                                <li>Wind/biogas treatment plants</li>
+                                <li>Micro-hydropower recovery</li>
+                                <li>Energy storage systems</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solution-card" onclick="toggleDetails('ai')">
+                    <div class="solution-header">
+                        <div class="solution-icon">🤖</div>
+                        <h3>AI & Efficiency</h3>
+                    </div>
+                    <div class="solution-content">
+                        <p>Intelligent systems for optimal resource management</p>
+                        <div class="solution-details" id="ai">
+                            <ul>
+                                <li>AI-driven demand forecasting</li>
+                                <li>Membrane filtration optimization</li>
+                                <li>Smart pumping schedules</li>
+                                <li>Digital twin simulations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="solution-card" onclick="toggleDetails('policy')">
+                    <div class="solution-header">
+                        <div class="solution-icon">📋</div>
+                        <h3>Smart Policies</h3>
+                    </div>
+                    <div class="solution-content">
+                        <p>Management practices for sustainable operations</p>
+                        <div class="solution-details" id="policy">
+                            <ul>
+                                <li>Water pricing incentives</li>
+                                <li>Renewable energy mandates</li>
+                                <li>Public-Private Partnerships</li>
+                                <li>Community engagement programs</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Case Studies -->
+    <section class="section case-studies" id="cases">
+        <div class="container">
+            <h2 class="section-title">Global Success Stories</h2>
+            
+            <div class="case-study-grid">
+                <div class="case-study-card">
+                    <span class="country-flag">🇸🇬</span>
+                    <h3>Singapore</h3>
+                    <h4>NEWater Program</h4>
+                    <p>Advanced water recycling meets 40% of water demand using renewable energy and smart monitoring systems.</p>
+                    <div style="margin-top: 1rem; font-weight: bold; color: #3498db;">
+                        Result: 60% energy reduction
+                    </div>
+                </div>
+
+                <div class="case-study-card">
+                    <span class="country-flag">🇮🇱</span>
+                    <h3>Israel</h3>
+                    <h4>Desalination Excellence</h4>
+                    <p>Large-scale desalination with energy recovery systems and solar integration providing 70% of domestic water.</p>
+                    <div style="margin-top: 1rem; font-weight: bold; color: #2ecc71;">
+                        Result: 50% cost reduction
+                    </div>
+                </div>
+
+                <div class="case-study-card">
+                    <span class="country-flag">🇺🇸</span>
+                    <h3>California</h3>
+                    <h4>Smart Irrigation</h4>
+                    <p>IoT-based irrigation policies and renewable-powered desalination reducing agricultural water use by 30%.</p>
+                    <div style="margin-top: 1rem; font-weight: bold; color: #e74c3c;">
+                        Result: 30% water savings
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Expected Outcomes -->
+    <section class="section outcomes" id="outcomes">
+        <div class="container">
+            <h2 class="section-title">Expected Outcomes</h2>
+            
+            <div class="roadmap">
+                <div class="roadmap-step">
+                    <h3>🔧 Engineering Model</h3>
+                    <p>Digital twin simulation of water-energy flow systems</p>
+                </div>
+                <div class="roadmap-step">
+                    <h3>📈 Policy Roadmap</h3>
+                    <p>Step-by-step adoption plan for cities and utilities</p>
+                </div>
+                <div class="roadmap-step">
+                    <h3>🌍 Global Awareness</h3>
+                    <p>Interactive dashboards showing real-world impact</p>
+                </div>
+            </div>
+
+            <div style="background: rgba(255,255,255,0.1); padding: 2rem; border-radius: 15px; text-align: center; margin-top: 3rem;">
+                <h3 style="margin-bottom: 1rem;">Projected Global Impact</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 2rem;">
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold;">50%</div>
+                        <div>Energy Reduction</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold;">40%</div>
+                        <div>Water Savings</div>
+                    </div>
+                    <div>
+                        <div style="font-size: 2rem; font-weight: bold;">$2T</div>
+                        <div>Economic Value</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Call to Action -->
+    <section class="section cta-section">
+        <div class="container">
+            <h2 class="section-title">Join the Movement</h2>
+            <p style="font-size: 1.2rem; margin-bottom: 2rem; max-width: 600px; margin-left: auto; margin-right: auto;">
+                Be part of the solution. Help cities worldwide implement smart water-energy systems.
+            </p>
+            
+            <div class="cta-buttons">
+                <button class="btn btn-primary" onclick="joinMovement()">Join Our Network</button>
+                <a href="#" class="btn btn-secondary" onclick="downloadPDF()">Download Policy Brief</a>
+                <button class="btn btn-primary" onclick="shareContent()">Share Solutions</button>
+            </div>
+
+            <div style="margin-top: 3rem; padding: 2rem; background: rgba(255,255,255,0.1); border-radius: 15px;">
+                <h3>Stay Connected</h3>
+                <p>Get updates on the latest water-energy innovations and policy developments</p>
+                <div style="margin-top: 1rem;">
+                    <input type="email" placeholder="Enter your email" style="padding: 10px; border: none; border-radius: 5px; margin-right: 10px; min-width: 250px;">
+                    <button class="btn btn-secondary" onclick="subscribe()">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <script>
+        // Show navigation on scroll
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 100) {
+                navbar.classList.add('visible');
+            } else {
+                navbar.classList.remove('visible');
+            }
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Toggle solution details
+        function toggleDetails(id) {
+            const element = document.getElementById(id);
+            const allDetails = document.querySelectorAll('.solution-details');
+            
+            allDetails.forEach(detail => {
+                if (detail !== element) {
+                    detail.classList.remove('active');
+                }
+            });
+            
+            element.classList.toggle('active');
+        }
+
+        // CTA Functions
+        function joinMovement() {
+            alert('Thank you for your interest! We\'ll connect you with water-energy innovation networks worldwide.');
+        }
+
+        function downloadPDF() {
+            alert('Policy brief download would start here. This would contain detailed implementation guidelines.');
+        }
+
+        function shareContent() {
+            if (navigator.share) {
+                navigator.share({
+                    title: 'Urban Water-Energy Crisis Solutions',
+                    text: 'Check out these innovative solutions for sustainable urban water systems',
+                    url: window.location.href
+                });
+            } else {
+                alert('Share this page: ' + window.location.href);
+            }
+        }
+
+        function subscribe() {
+            const email = document.querySelector('input[type="email"]').value;
+            if (email) {
+                alert('Thank you for subscribing! You\'ll receive updates on water-energy innovations.');
+                document.querySelector('input[type="email"]').value = '';
+            } else {
+                alert('Please enter a valid email address.');
+            }
+        }
+
+        // Initialize Chart
+        document.addEventListener('DOMContentLoaded', function() {
+            const ctx = document.getElementById('energyChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Water Pumping', 'Treatment Plants', 'Distribution', 'Wastewater Treatment', 'Other Systems'],
+                    datasets: [{
+                        data: [35, 25, 20, 15, 5],
+                        backgroundColor: [
+                            '#667eea',
+                            '#764ba2',
+                            '#f093fb',
+                            '#f5576c',
+                            '#4ecdc4'
+                        ],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        title: {
+                            display: true,
+                            text: 'Energy Consumption in Urban Water Systems (%)',
+                            font: { size: 16, weight: 'bold' }
+                        },
+                        legend: {
+                            position: 'bottom',
+                            labels: { padding: 20 }
+                        }
+                    }
+                }
+            });
+        });
+
+        // Add scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                }
+            });
+        }, observerOptions);
+
+        document.addEventListener('DOMContentLoaded', function() {
+            // Add animation styles to elements
+            document.querySelectorAll('.stat-card, .solution-card, .case-study-card').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(30px)';
+                el.style.transition = 'opacity 0.6s ease, transform 0.6s ease';
+                observer.observe(el);
+            });
+        });
+    </script>
+</body>
+</html>
